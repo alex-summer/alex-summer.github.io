@@ -1,0 +1,490 @@
+/* ==========================================================================
+   Attendance Guard Design System & Base Styles
+   ========================================================================== */
+/* Easier to just use variables and apply them to classes */
+:root {
+  /* Color Palette */
+  --color-bg: #FFFFFF;
+  --color-primary: #1B998B;
+  --color-primary-hover: #15796E;
+  --color-text: #2D3047;
+  --color-accent-yellow: #FFFD82;
+  --color-accent-tangerine: #FF9B71;
+  --color-accent-tangerine-hover: #F78659;
+  --color-danger: #E84855;
+  --color-danger-hover: #C63541;
+  --color-card-bg: #F8F9FA;
+  --color-border: #E0E2EC;
+
+  /* Typography */
+  --font-family-base: Roboto, Arial, sans-serif;
+  
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+/* Font Sizing */
+  --font-xxs:.75rem;
+  --font-xs: 1rem;
+  --font-sm: 1.25rem;
+  --font-md: 1.5rem;
+  --font-lg:1.75rem;
+  --font-xl:2rem;
+
+  /* Radius and Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 4px rgba(45, 48, 71, 0.05);
+  --shadow-lg: 0 8px 24px rgba(45, 48, 71, 0.12);
+}
+
+/* Apply some basics to all elements */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-family-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+
+.site-header {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  padding: var(--space-md) var(--space-lg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.brand-logo {
+  font-size: var(--font-xl);
+  font-weight: 800;
+  color: var(--color-bg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.brand-logo span{
+  color: var(--color-accent-yellow);
+}
+
+.brand-logo svg {
+  fill: var(--color-accent-yellow);
+  height:2rem;
+  width:2rem;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: var(--space-xs);
+}
+
+.nav-link {
+  color: var(--color-bg);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: var(--font-xs);
+  transition: background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* Mobile Nav Adjustments */
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .nav-list {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: var(--space-xs);
+    gap: var(--space-md)
+  }
+  .nav-link{
+    margin: var(--space-lg);
+  }
+}
+
+/* ==========================================================================
+   Layout Containers & Page Structure
+   ========================================================================== */
+
+.main-content {
+  flex: 1;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: auto;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-lg);
+  text-align: center;
+  font-size: var(--font-xs);
+  color: rgba(45, 48, 71, 0.7);
+  background-color: var(--color-card-bg);
+}
+
+.page-header {
+  margin-bottom: var(--space-xl);
+}
+
+.page-header-centered {
+  text-align: center;
+}
+
+.page-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.page-title {
+  font-size: var(--font-xl);
+  font-weight: 800;
+  margin-bottom: var(--space-xs);
+}
+
+.page-title-compact {
+  font-size: 1.8rem;
+  margin-top: var(--space-xs);
+}
+
+.section-title {
+  font-size: var(--font-sm);
+  margin-bottom: var(--space-md);
+}
+
+.page-description {
+  font-size: var(--font-xs);
+  color: rgba(45, 48, 71, 0.8);
+}
+
+/* ==========================================================================
+   Buttons and Badges
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.85rem 1.75rem;
+  font-size: var(--font-xs);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  text-decoration: none;
+}
+
+.btn-accent-tangerine {
+  background-color: var(--color-accent-tangerine);
+  color: var(--color-text);
+}
+
+.btn-accent-tangerine:hover {
+  background-color: var(--color-accent-tangerine-hover);
+  text-decoration: none;
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  color: var(--color-bg);
+}
+
+.btn-danger:hover, .btn-danger:focus-visible {
+  background-color: var(--color-danger-hover);
+  text-decoration: none;
+}
+
+.btn-small {
+  font-size: var(--font-xs);
+  padding: 0.5rem 1rem;
+}
+
+.btn-medium {
+  font-size: var(--font-xs);
+  padding: 0.6rem 1.2rem;
+}
+
+.btn-large {
+  font-size: var(--font-sm);
+  padding: 1.25rem 2rem;
+  width: 100%;
+}
+
+.btn-secondary-outline {
+  background-color: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn-secondary-outline:hover {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-text);
+  text-decoration: none;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  font-size: var(--font-xxs);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-md);
+}
+
+.badge-in {
+  background-color: var(--color-accent-yellow);
+  color: var(--color-text);
+}
+
+.badge-out {
+  background-color: var(--color-accent-tangerine);
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.card-highlight-in {
+  border-top: 5px solid var(--color-primary);
+}
+
+.card-highlight-out {
+  border-top: 5px solid var(--color-accent-tangerine);
+}
+
+.card-header {
+  margin-bottom: var(--space-lg);
+}
+
+/* ==========================================================================
+   Forms & Controls
+   ========================================================================== */
+
+.form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.form-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+  font-size: var(--font-xs);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.85rem var(--space-md);
+  font-size: var(--font-xs);
+  font-family: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.add-student-form {
+  display: grid;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+
+
+/* ==========================================================================
+   Data Tables
+   ========================================================================== */
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background-color: var(--color-bg);
+}
+
+.data-table th, 
+.data-table td {
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.data-table th {
+  background-color: var(--color-card-bg);
+  font-weight: 700;
+  font-size: var(--font-xs);
+  color: var(--color-text);
+}
+
+.data-table td.align-right,
+.data-table th.align-right {
+  text-align: right;
+}
+
+.data-table tbody tr:hover {
+  background-color: rgba(27, 153, 139, 0.03);
+}
+
+/* ==========================================================================
+   Kiosk Options Grid
+   ========================================================================== */
+
+.kiosk-grid {
+  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  max-width: 70%;
+  margin: auto;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.kiosk-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kiosk-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.kiosk-card-title {
+  font-size: var(--font-lg);
+  margin-bottom: var(--space-xs);
+}
+
+.kiosk-card-text {
+  margin-bottom: var(--space-xl);
+  color: rgba(45, 48, 71, 0.8);
+}
+
+.kiosk-card-in {
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 253, 130, 0.15) 100%);
+  border-color: var(--color-primary);
+}
+
+.kiosk-card-out {
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 155, 113, 0.15) 100%);
+  border-color: var(--color-accent-tangerine);
+}
+/* ==========================================================================
+   Announcements
+   ========================================================================== */
+
+.float-container {
+  display:flow-root;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.float-left {
+  float: left;
+  width: 100px;
+  margin-right: var(--space-md);
+}
+/* Gives image a bit of breathing room and keeps content to the right of it. */
+.float-right-content {
+  float: right;
+  width: calc(100% - 130px);
+}
+
+.float-container h3 {
+  margin-bottom: var(--space-xs);
+  color: var(--color-primary);
+}

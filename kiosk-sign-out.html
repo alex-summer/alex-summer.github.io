@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance Guard | Student Sign-Out</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo">
+                Attendance <span>Guard</span>
+                <!-- Used a font-awesome svg icon for the header, I hope that was okay -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                    <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                    <path
+                        d="M320 64C324.6 64 329.2 65 333.4 66.9L521.8 146.8C543.8 156.1 560.2 177.8 560.1 204C559.6 303.2 518.8 484.7 346.5 567.2C329.8 575.2 310.4 575.2 293.7 567.2C121.3 484.7 80.6 303.2 80.1 204C80 177.8 96.4 156.1 118.4 146.8L306.7 66.9C310.9 65 315.4 64 320 64z" />
+                </svg>
+            </a>
+            <!-- Will add a hamburger menu for mobile view later, but I want to use JS for it to track state and that is for part 2 of the project. -->
+            <nav>
+                <ul class="nav-list">
+                    <li>
+                        <a href="index.html" class="nav-link">Kiosk Main</a>
+                    </li>
+                    <li>
+                        <a href="students.html" class="nav-link">Student Directory</a>
+                    </li>
+                    <li>
+                        <a href="kiosk-history.html" class="nav-link">Attendance Logs</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div>
+            <section class="card card-highlight-out">
+                <header class="card-header">
+                    <span class="badge badge-out">Kiosk Exit</span>
+                    <h1 class="page-title page-title-compact">
+                        Student Sign-Out
+                    </h1>
+                    <p class="page-description">
+                        Enter your Student ID to register departure.
+                    </p>
+                </header>
+
+                <form action="kiosk-history.html" method="GET">
+                    <input type="hidden" name="action_type" value="SIGN_OUT" />
+
+                    <div class="form-group">
+                        <label for="student-id-out" class="form-label">Student ID Number</label>
+                        <input type="text" id="student-id-out" name="student_id" class="form-control"
+                            placeholder="e.g. 8004921" pattern="[0-9]{5,10}" inputmode="numeric" required autofocus />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exit-reason" class="form-label">Departure Reason</label>
+                        <select id="exit-reason" name="notes" class="form-control">
+                            <option value="Early Dismissal">
+                                Parent Pickup / Early Dismissal
+                            </option>
+                            <option value="Medical Appointment">
+                                Medical / Dental Appointment
+                            </option>
+                            <option value="Illness">
+                                Sent Home by Nurse
+                            </option>
+                            <option value="Other">
+                                Other
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="index.html" class="btn btn-secondary-outline btn-cancel">Cancel</a>
+                        <button type="submit" class="btn btn-accent-tangerine btn-submit">
+                            Confirm Sign Out
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; Attendance Guard - Get that Attendance $$$</p>
+    </footer>
+</body>
+
+</html>
