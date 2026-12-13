@@ -1,2 +1,2 @@
-# alex-summer.github.io
-# alex-summer.github.io
+# Web110 Final Project
+This project was built for Web110 at CPCC. 
