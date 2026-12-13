@@ -24,7 +24,8 @@
   --space-sm: 0.75rem;
   --space-md: 1rem;
   --space-lg: 1.5rem;
-  --space-xl: 2.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 2.5rem;
 /* Font Sizing */
   --font-xxs:.75rem;
   --font-xs: 1rem;
@@ -157,7 +158,7 @@ a {
   max-width: var(--max-width);
   width: 100%;
   margin: auto;
-  padding: var(--space-xl) var(--space-lg);
+  padding: var(--space-xxl) var(--space-lg);
 }
 
 .site-footer {
@@ -170,7 +171,7 @@ a {
 }
 
 .page-header {
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-xxl);
 }
 
 .page-header-centered {
@@ -183,7 +184,7 @@ a {
   align-items: flex-end;
   flex-wrap: wrap;
   gap: var(--space-md);
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-xxl);
 }
 
 .page-title {
@@ -308,9 +309,9 @@ a {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: var(--space-xl);
+  padding: var(--space-xxl);
   box-shadow: var(--shadow-sm);
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-xxl);
 }
 
 .card-highlight-in {
@@ -351,18 +352,35 @@ a {
   border-radius: var(--radius-md);
   transition: border-color 0.2s ease;
 }
-
-.form-control:focus {
+/*Format valid and invalid data with focus pseudo class requirement.*/
+.form-control:focus:valid {
   border-color: var(--color-primary);
+  outline: none;
+}
+.form-control:focus:invalid {
+  border-color: var(--color-danger);
   outline: none;
 }
 
 .form-actions {
   display: flex;
   gap: var(--space-md);
+  margin-top: var(--space-xxl);
+}
+.fieldset {
+  display: flex;
+  gap: var(--space-md);
+  position: relative;
   margin-top: var(--space-xl);
+  padding-top: var(--space-sm);
 }
 
+.fieldset-legend {
+  font-weight: bold;
+  position: absolute;
+  top: -1.75rem; /* Moves the legend above the top border */
+  left: 0;
+}
 .add-student-form {
   display: grid;
   gap: var(--space-md);
@@ -422,7 +440,7 @@ a {
   max-width: 70%;
   margin: auto;
   gap: var(--space-lg);
-  margin-top: var(--space-xl);
+  margin-top: var(--space-xxl);
 }
 
 .kiosk-card {
@@ -430,7 +448,7 @@ a {
   flex-direction: column;
   justify-content: space-between;
   text-align: center;
-  padding: var(--space-xl);
+  padding: var(--space-xxl);
   border-radius: var(--radius-lg);
   border: 2px solid var(--color-border);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -447,7 +465,7 @@ a {
 }
 
 .kiosk-card-text {
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-xxl);
   color: rgba(45, 48, 71, 0.8);
 }
 
@@ -470,7 +488,7 @@ a {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-md);
-  margin-top: var(--space-xl);
+  margin-top: var(--space-xxl);
 }
 
 .float-left {

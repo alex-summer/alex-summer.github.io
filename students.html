@@ -45,6 +45,7 @@
             <h2 class="section-title">Add New Student</h2>
             <form class="add-student-form">
                 <div>
+                    <!-- Text input type requirement -->
                     <label for="new-first-name" class="form-label">First Name</label>
                     <input type="text" id="new-first-name" class="form-control" placeholder="Jane" required>
                 </div>
@@ -54,11 +55,12 @@
                 </div>
                 <div>
                     <label for="new-student-id" class="form-label">Student ID</label>
-                    <input type="text" id="new-student-id" class="form-control" placeholder="8001234"
-                        pattern="[0-9]{5,10}" required>
+                    <!-- Number(spinner??) input type requirement -->
+                    <input type="number" id="new-student-id" class="form-control" min="10000" max="99999999" required>
                 </div>
                 <div>
                     <label for="new-grade" class="form-label">Grade Level</label>
+                    <!-- Select List Requirement -->
                     <select id="new-grade" class="form-control">
                         <option value="9">Grade 9</option>
                         <option value="10">Grade 10</option>
@@ -66,6 +68,34 @@
                         <option value="12">Grade 12</option>
                     </select>
                 </div>
+                <label for="notes" class="form-label">Notes</label>
+                <!-- Textarea input type requirement -->
+                <textarea id="notes" class="form-control" placeholder="Any additional notes about the student..." ></textarea>
+                <!-- Multiple fieldset requirements -->
+                <fieldset class="form-control fieldset">
+                    <legend class="fieldset-legend">Gender</legend>
+                    <div>
+                        <!-- Radio input type requirement -->
+                        <input type="radio" id="new-gender-male" name="new-gender" value="male" required>
+                        <label for="new-gender-male">Male</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="new-gender-female" name="new-gender" value="female" required>
+                        <label for="new-gender-female">Female</label>
+                    </div>
+                </fieldset>
+                <fieldset class="form-control fieldset">
+                    <legend class="fieldset-legend">Random Fields to Fill Project Requirements.</legend>
+                    <label for="disruptiveness">Average Disruptiveness </label>
+                    <!-- Slider input type requirement -->
+                    <input type="range" id="disruptiveness" name="disruptiveness" min="0" max="10" value="5" step="1">
+                    <label for="active">Active Student</label>
+                    <!-- Checkbox input type requirement -->
+                    <input type="checkbox" id="active" name="active" value="active">
+                </fieldset>
+                <!-- Reset button requirement -->
+                <button type="reset" class="btn btn-danger btn-small">Clear All</button>
+                <!-- Submit button requirement -->
                 <button type="submit" class="btn btn-primary btn-submit">Add Student</button>
             </form>
         </section>

@@ -51,24 +51,27 @@
 
                 <form action="kiosk-history.html" method="GET">
                     <input type="hidden" name="action_type" value="SIGN_IN" />
-
                     <div class="form-group">
                         <label for="student-id" class="form-label">Student ID Number</label>
+                        <!-- This one form element should cover elements for field validation, focus, required field, and mobile keyboard type. -->
                         <input type="text" id="student-id" name="student_id" class="form-control"
                             placeholder="e.g. 8004921" pattern="[0-9]{5,10}" inputmode="numeric" required autofocus />
                     </div>
-
+                    <div class="form-group">
+                        <label for="arrival-time" class="form-label">Arrival Time</label>
+                        <!-- Time input type requirement -->
+                        <input type="time" id="arrival-time" name="arrival_time" class="form-control" required min="07:00" max="18:00"/>
+                    </div>
                     <div class="form-group">
                         <label for="notes" class="form-label">Reason for Tardiness</label>
-                        <select id="notes" name="notes" class="form-control">
-                            <option value="Late Arrival">
-                                Late Arrival
-                            </option>
-                            <option value="Medical Appointment">
-                                Coming from Doctor
-                            </option>
-                            <option value="Late Bus">Bus was Late</option>
-                        </select>
+                        <!-- Data List Requirement -->
+                        <input type="text" id="reason" name="reason" class="form-control" list="tardiness-reasons" placeholder="e.g. Late Arrival">
+                        <datalist id="tardiness-reasons" class="form-control">
+                            <option value="Late Arrival"></option>
+                            <option value="Medical Appointment"></option>
+                            <option value="Late Bus"></option>
+                        </datalist>
+
                     </div>
 
                     <div class="form-actions">
