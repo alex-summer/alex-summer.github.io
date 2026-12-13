@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Attendance Guard | Kiosk History</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
 </head>
 
 <body>
@@ -51,7 +52,7 @@
         </div>
         <!--Adding dummy data here as well since it's not connected to anything... -->
         <section class="table-wrapper">
-            <table class="data-table">
+            <table class="data-table" id="attendance-history">
                 <thead>
                     <tr>
                         <th scope="col">Timestamp</th>
@@ -62,29 +63,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>October 28, 2026 - 10:14 AM</td>
-                        <td><span class="badge badge-in">Sign In</span></td>
-                        <td>8004921</td>
-                        <td>Samuel Smith</td>
-                        <td>Late Arrival</td>
-                    </tr>
-                    <tr>
-                        <td>Oct 25, 2026 - 09:45 AM</td>
-                        <td>
-                            <span class="badge badge-out">Sign Out</span>
-                        </td>
-                        <td>8003112</td>
-                        <td>Sarah Chen</td>
-                        <td>Medical / Dental Appointment</td>
-                    </tr>
-                    <tr>
-                        <td>Oct 24, 2026 - 08:30 AM</td>
-                        <td><span class="badge badge-in">Sign In</span></td>
-                        <td>8009845</td>
-                        <td>Billy Bob</td>
-                        <td>Bus was Late</td>
-                    </tr>
+                   
                 </tbody>
             </table>
         </section>
